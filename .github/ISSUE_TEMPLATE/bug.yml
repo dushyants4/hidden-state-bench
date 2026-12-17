@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in the scorer, a dataset file, the manifest, the checksums or the documentation is wrong.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Please give enough detail for the problem to be reproduced.
+  - type: input
+    id: version
+    attributes:
+      label: Benchmark version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Scorer, Python
+        - Scorer, MATLAB or Octave
+        - A dataset file or release archive
+        - Manifest or checksums
+        - Documentation or figures
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command, the dataset and the full output, including any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What was expected
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system; Python, numpy and scipy versions, or the MATLAB or Octave version.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The self-test (`python score/selftest.py`, or `selftest` in MATLAB or Octave) was run, and its output is included above.
+        - label: The files were verified against `SHA256SUMS`.

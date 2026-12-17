@@ -1,0 +1,80 @@
+name: Result report
+description: Report a method's result on the benchmark, following the reporting protocol.
+title: "[result] "
+labels: ["result-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A result report is the submitter's own statement. It is not verified by the maintainer, and it is not a ranking. Please follow docs/PROTOCOL.md, which defines every field below.
+  - type: input
+    id: method
+    attributes:
+      label: Method
+      description: Its name, configuration and source.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Benchmark version and main-set archive SHA-256
+      placeholder: "1.0.0, 4d58b2a99dc0..."
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: Results line
+      value: "On Hidden State Bench 1.0.0 (main set, n = 20 datasets), METHOD reached a normalised ARI of M (SD S; range A to B), with the number of states fixed at 5 [or: selected by CRITERION]; no ground-truth field was used. Code: URL."
+    validations:
+      required: true
+  - type: dropdown
+    id: k
+    attributes:
+      label: Number of states
+      options:
+        - Fixed at the true count
+        - Selected by a criterion computed from y alone (named below)
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings run
+      description: All 24, or the subset, fixed before any score was seen. Per-setting statistics as in rule 4.
+    validations:
+      required: true
+  - type: textarea
+    id: stochastic
+    attributes:
+      label: Restarts, seeds and fit selection
+      description: For a stochastic method, the number of restarts, the seeds, the criterion that chose the reported fit, and any failed runs.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Software and versions, run time per dataset, hardware class.
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Code
+      description: A public link to the code that produced the labels.
+    validations:
+      required: true
+  - type: textarea
+    id: csv
+    attributes:
+      label: Per-dataset results
+      description: Attach or paste the CSV file with the columns of results-template.csv.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Protocol
+      options:        - label: No field other than `y` was used in fitting, model selection, initialisation, stopping or post-processing, apart from a declared number of states.
+          required: true
+        - label: The reported fit on each dataset was chosen by the model's own criterion, never by the score.
+          required: true
+        - label: The settings reported were fixed before any score was seen.
+          required: true

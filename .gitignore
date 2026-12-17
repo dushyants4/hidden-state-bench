@@ -1,0 +1,8 @@
+# release files: uploaded to the GitHub release, never committed
+/release/
+# the leak gate and private pointers: never published
+/.local/
+
+# Python caches
+__pycache__/
+*.pyc

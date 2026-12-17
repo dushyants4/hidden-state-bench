@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Reporting protocol
+    url: https://github.com/dushyants4/hidden-state-bench/blob/main/docs/PROTOCOL.md
+    about: Read this before reporting a result.

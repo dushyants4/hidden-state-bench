@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below. If you evaluate a published method on it, please cite that method's source as well."
+type: dataset
+title: "Hidden State Bench: A Benchmark for Hidden-State Inference in Multichannel Time Series"
+abstract: >-
+  Hidden State Bench is a benchmark for methods that infer discrete hidden states from
+  multichannel time series. Version 1.0.0 holds 308 synthetic datasets from switching
+  autoregressive, switching factor-Gaussian and one-state models. Each dataset stores the true
+  state at every time point and, where it has more than one state, an oracle ceiling: the
+  adjusted Rand index reached by exact decoding under the true parameters. A main set of 20
+  datasets, each of 122 recordings of 405 time points in 11 channels with five states, is
+  accompanied by 23 settings that each change one factor: the number of channels, time points
+  or recordings, the mean dwell of the states, the noise scale, clipping, the parameters that
+  differ between states, and the generative model. The release includes a scorer in Python and
+  MATLAB with self-tests, a datasheet, and a reporting protocol in which the dataset is the unit
+  of replication.
+authors:
+  - family-names: Sharma
+    given-names: Dushyant
+version: "1.0.0"
+date-released: "2026-12-18"
+license: CC-BY-4.0
+repository-code: "https://github.com/dushyants4/hidden-state-bench"
+url: "https://github.com/dushyants4/hidden-state-bench"
+keywords:
+  - hidden-state inference
+  - switching dynamical systems
+  - hidden Markov models
+  - multichannel time series
+  - synthetic data
+  - ground truth
+  - benchmark
+  - adjusted Rand index
+preferred-citation:
+  type: data
+  title: "Hidden State Bench: A Benchmark for Hidden-State Inference in Multichannel Time Series"
+  authors:
+    - family-names: Sharma
+      given-names: Dushyant
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/dushyants4/hidden-state-bench"
+  notes: "A DOI follows the first public release."
+references:
+  - type: article
+    authors:
+      - family-names: Hubert
+        given-names: Lawrence
+      - family-names: Arabie
+        given-names: Phipps
+    title: "Comparing partitions"
+    journal: "Journal of Classification"
+    year: 1985
+    volume: 2
+    issue: 1
+    start: 193
+    end: 218
+    doi: "10.1007/BF01908075"

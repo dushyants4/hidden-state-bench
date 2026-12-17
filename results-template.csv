@@ -1,0 +1,2 @@
+version,setting,dataset,method,ari,oracle_ari,share,states_found,seconds,seed
+1.0.0,anchor,anchor-s100,my-method,,,,,,

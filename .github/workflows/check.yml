@@ -1,0 +1,25 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scorer-and-checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the scorer's requirements
+        run: pip install -r requirements.txt
+      - name: Scorer self-test
+        run: python score/selftest.py
+      - name: Setup check on a small dataset
+        run: python score/score.py sets/checks/ar-easy-s301.mat --check
+      - name: Checksums of the files in the repository
+        run: sha256sum -c SHA256SUMS
